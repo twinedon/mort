@@ -5,6 +5,9 @@ import { DurableObject } from 'cloudflare:workers';
 const LIFE_DAYS = 30;          // how long he lives if nobody ever comes
 const VISIT_COST_SECONDS = 10; // how much every visit takes away
 
+// Other addresses of the same site that may spend his seconds.
+const SITES = /^(dontvisitmort|dont-visit-mort|pleasedontvisitmort)\.(pages\.dev|vercel\.app)$/;
+
 const LIFE = LIFE_DAYS * 864e5, COST = VISIT_COST_SECONDS * 1000;
 const FLUSH = 2000;   // tell everyone the news at most this often
 const SAVE = 10000;   // write to disk at most this often
@@ -90,7 +93,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname !== '/api/life') return env.ASSETS.fetch(req);
     // Other sites may not spend his seconds for him.
-    const o = req.headers.get('Origin'); if (o && new URL(o).host !== url.host) return new Response('no', { status: 403 });
+    const o = req.headers.get('Origin'); if (o) { let h = ''; try { h = new URL(o).host; } catch { } if (h !== url.host && !SITES.test(h)) return new Response('no', { status: 403 }); }
     const h = new Headers(req.headers); h.set('x-ip', req.headers.get('CF-Connecting-IP') || 'local'); h.set('x-country', req.cf?.country || '');
     return env.MORT.get(env.MORT.idFromName('the only one')).fetch(new Request(req, { headers: h }));
   }
