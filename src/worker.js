@@ -16,7 +16,8 @@ export class Mort extends DurableObject {
     this.news = []; this.dirty = false; this.flushing = false; this.savedAt = 0;
     ctx.blockConcurrencyWhile(async () => {
       this.s = await ctx.storage.get('life');
-      if (!this.s) { this.s = { born: Date.now(), visits: 0, died: 0, last: '' }; await this.save(); }
+      if (!this.s) { this.s = { born: Date.now(), visits: 0, died: 0, last: '', by: {} }; await this.save(); }
+      this.s.by ||= {};
     });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
@@ -51,8 +52,8 @@ export class Mort extends DurableObject {
     return this.sql.exec('INSERT OR IGNORE INTO seen (h) VALUES (?) RETURNING h', h).toArray().length > 0;
   }
   state(extra) {
-    const { born, visits, died, last } = this.s;
-    return JSON.stringify({ born, visits, died, last, now: Date.now(), life: LIFE, cost: COST, watching: this.ctx.getWebSockets().length, ...extra });
+    const { born, visits, died, last, by } = this.s, top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return JSON.stringify({ born, visits, died, last, top, now: Date.now(), life: LIFE, cost: COST, watching: this.ctx.getWebSockets().length, ...extra });
   }
   flush(now) {
     const send = () => {
@@ -71,12 +72,12 @@ export class Mort extends DurableObject {
       counted = await this.isNew(req.headers.get('x-ip') || 'local');
       if (counted) {
         const c = req.headers.get('x-country') || '';
-        this.s.visits++; this.dirty = true; this.s.last = c; this.news.push(c);
+        this.s.visits++; this.dirty = true; this.s.last = c; if (c) this.s.by[c] = (this.s.by[c] || 0) + 1; this.news.push(c);
         if (Date.now() >= this.deathAt()) await this.check();
       }
     }
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server); server.send(this.state({ counted, killer: counted && !!this.s.died }));
+    this.ctx.acceptWebSocket(server); server.send(this.state({ counted, you: req.headers.get('x-country') || '', killer: counted && !!this.s.died }));
     if (!this.s.died) this.flush();
     return new Response(null, { status: 101, webSocket: client });
   }
