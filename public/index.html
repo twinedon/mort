@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mort is dying. Please don't visit</title>
+<meta name="claude:search" content="Mort is a clay man who lives on one website, the same one for everybody. He gets thirty days, and every visit takes ten seconds off his life. He shakes a rattle as a baby, flies a kite, plays guitar, builds a website at night, grills, fishes and feeds pigeons, while his clay dries out and cracks. Then he is gone for good.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="He gets 30 days. Every visit takes 10 seconds off his life. This one counts too.">
+<meta property="og:title" content="Mort is dying. Please don't visit">
+<meta property="og:description" content="He gets 30 days. Every visit takes 10 seconds off his life.">
+<!-- After the deploy put the full address here, X needs it: https://yourdomain.com/og.png -->
+<meta property="og:image" content="og.png">
+<meta name="twitter:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='14' fill='%23ff7350'/%3E%3Ccircle cx='11' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='14' r='4' fill='%23fff'/%3E%3Ccircle cx='12' cy='14' r='2'/%3E%3Ccircle cx='20' cy='14' r='2'/%3E%3Ccircle cx='16' cy='19' r='3' fill='%23f2553a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Grandstander;src:url(fonts/grandstander.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument.woff2);font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--bg:#ffc93c;--ink:#2b1420;--w:900;--paper:#fffaf0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 Instrument,Arial,sans-serif;transition:background .6s,color .6s;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c.hot{cursor:pointer}#c:active{cursor:grabbing}
+#side{position:fixed;left:clamp(24px,3.4vw,56px);top:0;bottom:0;width:min(400px,31vw);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3.4vh,40px) 0;pointer-events:none;z-index:2}
+#side>*{pointer-events:auto}
+#me{display:flex;align-items:center;gap:14px;align-self:flex-start;background:var(--paper);color:#2b1420;border-radius:22px;padding:12px 12px 12px 16px;text-decoration:none}
+#me b{display:block;font:800 21px/1.1 Grandstander,sans-serif}#me span{font-size:14px;line-height:1.25;display:block}#me i{font:700 15px/1 Instrument,sans-serif;background:#2b1420;color:#fff;border-radius:14px;padding:14px 16px;white-space:nowrap}#me:hover i{background:#ff7350;color:#2b1420}
+h1{font:var(--w) clamp(58px,7vw,118px)/.86 Grandstander,sans-serif;letter-spacing:-.035em;margin:0 0 .22em;transition:font-weight .6s;white-space:nowrap}
+#say{margin:0 0 22px;max-width:34ch;font-size:18px}
+#left{font:700 clamp(27px,2.5vw,38px)/1.05 Grandstander,sans-serif;font-variant-numeric:tabular-nums;margin:0 0 6px;white-space:nowrap}
+#who{margin:0 0 20px;min-height:1.45em}
+.go{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:0;border-radius:18px;background:var(--ink);color:var(--bg);font:700 17px/1 Instrument,sans-serif;text-decoration:none;cursor:pointer;transition:background .6s,color .6s}.go:hover{background:var(--paper);color:#2b1420;transition:none}
+#fine{font-size:14px;line-height:1.4;margin:0}#fine a,#fine button{color:inherit;font:inherit;background:none;border:0;padding:4px 0;margin:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+#life{position:fixed;left:calc(min(400px,31vw) + clamp(24px,3.4vw,56px) + 40px);right:clamp(24px,3.4vw,56px);bottom:clamp(20px,3.4vh,36px);z-index:2;list-style:none;margin:0;padding:0;display:flex}
+#life li{flex:1;position:relative}#life li:last-child{flex:0 0 34px}
+#life li:not(:last-child):before,#life li:not(:last-child):after{content:"";position:absolute;left:34px;right:0;top:15px;height:4px;border-radius:4px;background:var(--ink);opacity:.18}#life li:not(:last-child):after{opacity:1;right:auto;width:calc((100% - 34px)*var(--p,0))}
+#life button{all:unset;box-sizing:border-box;display:block;cursor:pointer;color:inherit;font:700 14px/1.15 Instrument,sans-serif;white-space:nowrap}#life button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+#life button:before{content:"";box-sizing:border-box;display:block;width:34px;height:34px;border-radius:50% 46% 52% 48%;background:var(--ink);margin-bottom:7px;transition:scale .2s}#life button:not(:disabled):hover:before{scale:1.15}
+#life button:disabled{cursor:default;opacity:.62}#life button:disabled:before{background:none;border:4px solid var(--ink);opacity:.4}
+#life button[aria-current]:before{background:#ff7350;border:4px solid var(--ink)}
+#bub{position:fixed;left:0;top:0;z-index:1;background:var(--paper);color:#2b1420;border-radius:26px 24px 28px 22px;padding:13px 20px 11px;font:700 clamp(18px,1.6vw,24px)/1.15 Grandstander,sans-serif;max-width:min(290px,62vw);pointer-events:none;opacity:0;transform-origin:0 100%}
+#bub:after{content:"";position:absolute;left:20px;bottom:-13px;width:26px;height:18px;background:var(--paper);clip-path:polygon(0 0,100% 0,0 100%)}#bub.l:after{left:auto;right:20px;clip-path:polygon(0 0,100% 0,100% 100%)}
+#pv{position:fixed;right:clamp(24px,3.4vw,56px);top:clamp(20px,3.4vh,40px);z-index:3;background:var(--paper);color:#2b1420;border-radius:22px;padding:12px 18px;font-weight:600;font-size:15px;display:flex;gap:14px;align-items:center}#pv input{width:190px;accent-color:#ff7350;height:28px}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ #side{left:18px;right:18px;width:auto;padding:14px 0 max(14px,env(safe-area-inset-bottom))}
+ #side>div{margin-top:auto}
+ #me{border-radius:18px;padding:8px 8px 8px 14px;gap:12px}#me b{font-size:18px}#me span{font-size:13px}#me i{padding:14px 15px}
+ h1{font-size:clamp(50px,15.5vw,96px);margin-bottom:.14em}#say{font-size:16px;margin-bottom:10px;max-width:40ch}#left{font-size:27px;margin-bottom:2px}#who{margin-bottom:12px;font-size:15px}
+ #life{left:18px;right:18px;top:84px;bottom:auto}#life button{font-size:0}#life button:before{width:24px;height:24px;margin:0 0 5px}#life button[aria-current]{font-size:14px}#life li:last-child{flex-basis:24px}#life li:not(:last-child):before,#life li:not(:last-child):after{left:24px;top:10px}#life li:not(:last-child):after{width:calc((100% - 24px)*var(--p,0))}#life button[aria-current]:before,#life button:disabled:before{border-width:3px}#life li button{min-height:32px}
+ #fine{margin-top:10px;font-size:13px}#pv{top:auto;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;padding:6px 18px;font-size:14px}#pv input{flex:1}.pv #side{padding-bottom:58px}
+ .go{min-height:46px}
+}
+@media(min-width:821px) and (max-height:640px){h1{font-size:64px}#say{font-size:16px;margin-bottom:12px}#who{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Mort, a clay man, in a small clay world"></canvas>
+<div id="side">
+  <a id="me" target="_blank" rel="noopener" href="https://x.com/twinedon0"><span><b>@twinedon0</b><span>I made Mort. I post how he's doing.</span></span><i>Follow</i></a>
+  <div>
+    <h1 id="h">Mort</h1>
+    <p id="say">Waking him up.</p>
+    <p id="left" hidden></p>
+    <p id="who" role="status"></p>
+    <a class="go" id="go" target="_blank" rel="noopener" hidden>Confess on X</a>
+  </div>
+  <p id="fine">Built by Claude Opus 5.6. <button id="snd" aria-pressed="false">Turn his voice on</button> <a id="gh" hidden target="_blank" rel="noopener">Code on GitHub</a></p>
+</div>
+<ol id="life" aria-label="His life so far"></ol>
+<div id="bub" aria-hidden="true"></div>
+<label id="pv" hidden><span>Preview his age</span><input id="age" type="range" min="0" max="90" step="0.1" value="0"><b id="agev">0</b></label>
+<script type="module" src="app.js"></script>
+</body>
+</html>

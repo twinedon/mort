@@ -1,0 +1,1 @@
+{ "name": "mort", "private": true, "type": "module", "license": "MIT", "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" }, "devDependencies": { "wrangler": "^4.0.0" } }
